@@ -1,0 +1,46 @@
+# Spring 相关配置
+spring:
+# SQL 初始化配置
+sql:
+init:
+mode: always # 设置SQL初始化模式为always，表示每次启动应用时都执行初始化SQL脚本
+schema-locations: classpath:schema.sql,classpath:schema-index.sql # 指定SQL初始化脚本路径，多个文件用逗号分隔
+
+# 数据源配置
+datasource:
+url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE # 使用H2内存数据库，配置连接参数：
+# - DB_CLOSE_DELAY=-1 表示连接关闭后数据库不销毁
+# - DB_CLOSE_ON_EXIT=FALSE 表示JVM退出时不关闭数据库
+driver-class-name: org.h2.Driver # 指定H2数据库驱动
+username: sa # 默认用户名
+password: "" # 空密码
+
+# H2控制台配置
+h2:
+console:
+enabled: true # 启用H2控制台
+path: /h2-console # 设置H2控制台访问路径
+settings:
+web-allow-others: true # 允许远程访问H2控制台
+
+# Thymeleaf模板引擎配置
+thymeleaf:
+cache: false # 禁用模板缓存，开发时方便修改后立即生效
+prefix: classpath:/templates/ # 模板文件存放路径
+suffix: .html # 模板文件后缀
+
+# 服务器配置
+server:
+port: 8080 # 设置应用服务端口为8080
+
+# 日志配置
+logging:
+level:
+root: info # 全局日志级别为info
+com.student.powerbank: debug # 指定包下的日志级别为debug，便于调试
+
+# 自定义应用配置
+powerbank:
+rent:
+max-hours: 24 # 最大租借时长(小时)
+fee-per-hour: 2 # 每小时费用(单位：元)
